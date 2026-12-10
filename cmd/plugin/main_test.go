@@ -82,3 +82,25 @@ func TestRunRejectsInvalidPatternConfig(t *testing.T) {
 	require.Empty(t, stdout.String())
 	require.Contains(t, stderr.String(), "SEMREL_PLUGIN_MINOR_PATTERN")
 }
+
+func TestRunDryRunLogsDecisionAndReason(t *testing.T) {
+	t.Parallel()
+
+	lookupEnv := func(key string) (string, bool) {
+		switch key {
+		case "SEMREL_COMMITS":
+			return `["fix: patch issue"]`, true
+		case "SEMREL_DRY_RUN":
+			return "true", true
+		}
+		return "", false
+	}
+
+	var stdout, stderr bytes.Buffer
+	code := run(&stdout, &stderr, lookupEnv)
+
+	require.Equal(t, 0, code)
+	require.Contains(t, stderr.String(), "plugin_schema_version=1")
+	require.Contains(t, stderr.String(), "[dry-run] analyzer-default: decision=patch")
+	require.Contains(t, stdout.String(), "\"bump\":\"patch\"")
+}
