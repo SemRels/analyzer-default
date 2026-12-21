@@ -6,9 +6,16 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/SemRels/analyzer-default/badge)](https://scorecard.dev/viewer/?uri=github.com/SemRels/analyzer-default)
 [![REUSE status](https://api.reuse.software/badge/github.com/SemRels/analyzer-default)](https://api.reuse.software/info/github.com/SemRels/analyzer-default)
 
-Determines the semantic version bump by matching commit messages with configurable regular expressions.
+Determines the semantic version bump by matching commit messages with
+configurable regular expressions.
 
-This plugin is distributed as the standalone Go binary `semrel-plugin-analyzer-default`. Semrel executes the binary as a subprocess, provides plugin configuration through `SEMREL_PLUGIN_*` environment variables, provides release context through `SEMREL_*` environment variables, reads standard output, and treats exit code `0` as success and any non-zero exit code as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your `$PATH`.
+This plugin is distributed as the standalone Go binary
+`semrel-plugin-analyzer-default`. Semrel executes the binary as a subprocess,
+provides plugin configuration through `SEMREL_PLUGIN_*` environment variables,
+provides release context through `SEMREL_*` environment variables, reads
+standard output, and treats exit code `0` as success and any non-zero exit code
+as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your
+`$PATH`.
 
 ## Installation
 
@@ -20,13 +27,15 @@ go install github.com/SemRels/analyzer-default/cmd/plugin@latest
 
 ### Docker
 
-Pre-built, multi-platform images (linux/amd64, linux/arm64) are published to the GitHub Container Registry on every release:
+Pre-built, multi-platform images (linux/amd64, linux/arm64) are published to the
+GitHub Container Registry on every release:
 
 ```bash
 docker pull ghcr.io/semrels/analyzer-default:latest
 ```
 
-Images are signed with [cosign](https://github.com/sigstore/cosign) and include a full SBOM attestation. Verify the signature:
+Images are signed with [cosign](https://github.com/sigstore/cosign) and include
+a full SBOM attestation. Verify the signature:
 
 ```bash
 cosign verify ghcr.io/semrels/analyzer-default:latest \
@@ -46,11 +55,19 @@ plugins:
       patch_patterns: "^(fix|perf)(\\(.+\\))?:,^bugfix(\\(.+\\))?:,^hotfix(\\(.+\\))?:"
 ```
 
-Use a comma-separated list to configure multiple regexes for the same bump level. Whitespace around each pattern is trimmed and the bump is triggered when any configured pattern matches. The singular `SEMREL_PLUGIN_*_PATTERN` variables remain supported for backward compatibility, and also accept comma-separated values. If both singular and plural forms are set, the plural form takes precedence.
+Use a comma-separated list to configure multiple regexes for the same bump
+level. Whitespace around each pattern is trimmed and the bump is triggered when
+any configured pattern matches. The singular `SEMREL_PLUGIN_*_PATTERN` variables
+remain supported for backward compatibility, and also accept comma-separated
+values. If both singular and plural forms are set, the plural form takes
+precedence.
 
 ## Options
 
-Every option can be set as an entry under `args` in `.semrel.yaml`. semrel passes each entry to the plugin as the environment variable shown in the table, so you can also set that variable directly (for example in your CI environment) instead of using `args`.
+Every option can be set as an entry under `args` in `.semrel.yaml`. semrel
+passes each entry to the plugin as the environment variable shown in the table,
+so you can also set that variable directly (for example in your CI environment)
+instead of using `args`.
 
 | Argument | Environment variable | Required | Description | Default |
 | --- | --- | --- | --- | --- |
@@ -69,7 +86,10 @@ Every option can be set as an entry under `args` in `.semrel.yaml`. semrel passe
 
 ## Example behavior
 
-The plugin evaluates commit messages against the configured patterns and returns the highest required bump level. For example, `SEMREL_PLUGIN_PATCH_PATTERNS="^fix,^bugfix,^hotfix"` matches any commit starting with `fix`, `bugfix`, or `hotfix`.
+The plugin evaluates commit messages against the configured patterns and returns
+the highest required bump level. For example,
+`SEMREL_PLUGIN_PATCH_PATTERNS="^fix,^bugfix,^hotfix"` matches any commit
+starting with `fix`, `bugfix`, or `hotfix`.
 
 ## License
 
